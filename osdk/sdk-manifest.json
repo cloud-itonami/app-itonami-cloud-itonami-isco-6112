@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-611-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6112",
+  "ontologySha256": "fb6d4471f417d32bd1471d110401c730519f4c510fe4066463eac134cb1c24f7",
+  "ontologyMetadataSha256": "a8d0b9a6f42aa0c2b70fc340412c87fa11a1f9953bb7b1603e4434e267ab222e",
+  "sdkTreeSha256": "56dbfdd9f13d694e7b3cc4d804f765ea68bbbbad29ddd28fea019e4d95d3f64b",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7bc9848c04417b671c362154c0958ed1704dee678e5ae9286b20a7ceb42b30bd"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5b7aabfaf162711acf4e2ab267010eccb5d7eb0594d7bbb8d4aea0555c994f85"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "acf906447786743895816d1f40e68e32942fb8c4768a240ebab137429af8b619"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorGate.ts",
+      "sha256": "4e9c63063dd7c2f1cb2c2c064530e95ea412682c113df5539951f30bc3acada7"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRobotTask.ts",
+      "sha256": "8a4a40e0751fd9e461531182446ef6802a0333478438b7d03a76ca2541c89105"
+    },
+    {
+      "path": "sdk/ontology/actions/flagTelemetryAnomaly.ts",
+      "sha256": "2ab0ef928cb0d1cf43357e135c86e1d02cc89e5e8481458d849dc372649ae2bf"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateCropCycle.ts",
+      "sha256": "29371a4c83641ac4b84db40e13ef3f6909d76339eb8f1f348cd7bd167403b345"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHarvestEvent.ts",
+      "sha256": "3d5bdd93fbea35e272cc2e84419c55b9ce197acc45c4f03510c544ae4b8ff0bf"
+    },
+    {
+      "path": "sdk/ontology/actions/registerGardenPlot.ts",
+      "sha256": "89c3310ff2f42f71af70fff83d0eccefe6f5a42cba5bf80967dbab500277534b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5f1e48ff7c7973a801eb258cd0bf08e71e5457ec980a2875a0a69c6d08adaa05"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "490d23343d6a0af3e64370e7c88e156881391c91ac4dae7493a82e8282be95cb"
+    },
+    {
+      "path": "sdk/ontology/objects/CropCycle.ts",
+      "sha256": "490d0b0e9bbee24a8809c4b2908024b8d42c11c84c3f1ccb1d549b359eda5aef"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldRobot.ts",
+      "sha256": "051ed4fcb33748ae4b522b373236fe9fdbf9418250c7c3325eb9e2b07e8f26fb"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestRecord.ts",
+      "sha256": "c2235a9a35d689a96dcdf080aff0c60dd3553200a0a10f8b5334cc0fae957e90"
+    },
+    {
+      "path": "sdk/ontology/objects/MarketGardenGovernor.ts",
+      "sha256": "fc7db053cfcef0897c9e476a52767fe49d93e6197b76466f96761eb232b710fe"
+    },
+    {
+      "path": "sdk/ontology/objects/MarketGardenPlot.ts",
+      "sha256": "3a4e46363843b4d5fc6d4648e6b7d328ab28b5c003b2f3d0a19127f9bb0a9209"
+    },
+    {
+      "path": "sdk/ontology/objects/TelemetryEvent.ts",
+      "sha256": "42ca281c5741fe4a5ce36b37aded498546bd48564bfcb7098558f2ef43b0f3ce"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
