@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-6112" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-611-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.marketgardenisco6112" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco6112" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco6112" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Market Garden Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "An ontology for independent smallholder market gardening operations where a field robot performs sowing, weeding, irrigation-check and harvest-support work under a governor-gated actor, with grower-ow" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/market-garden-isco-6112-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-6112 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-6112: cloud-itonami-isco-6112" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco6112ToRepositoryAnchor",
+    "fromObject": "Isco6112SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco6112ToCanonicalParent",
+    "fromObject": "Isco6112SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-6112-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MarketGardenPlot": "plotId",
-  "CropCycle": "cycleId",
-  "FieldRobot": "robotId",
-  "MarketGardenGovernor": "governorId",
-  "HarvestRecord": "harvestId",
-  "TelemetryEvent": "eventId"
+  "Isco6112SchemeEntry": "schemeEntryId",
+  "Isco6112ConceptNode": "conceptNodeId",
+  "Isco6112CrosswalkEdge": "crosswalkEdgeId",
+  "Isco6112Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-garden-plot": {
-    "objectType": "MarketGardenPlot",
-    "primaryKey": "plotId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco6112SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "initiate-crop-cycle": {
-    "objectType": "CropCycle",
-    "primaryKey": "cycleId"
+  "register-concept-node": {
+    "objectType": "Isco6112ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-governor-gate": {
-    "objectType": "MarketGardenGovernor",
-    "primaryKey": "governorId"
-  },
-  "record-harvest-event": {
-    "objectType": "HarvestRecord",
-    "primaryKey": "harvestId"
-  },
-  "dispatch-robot-task": {
-    "objectType": "FieldRobot",
-    "primaryKey": "robotId"
-  },
-  "flag-telemetry-anomaly": {
-    "objectType": "TelemetryEvent",
-    "primaryKey": "eventId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco6112CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

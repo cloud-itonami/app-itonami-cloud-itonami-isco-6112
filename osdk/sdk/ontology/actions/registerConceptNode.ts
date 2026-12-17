@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerGardenPlot {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    areaSquareMeters: {
-      displayName: 'AreaSquareMeters';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,40 +59,34 @@ export namespace registerGardenPlot {
       nullable: false;
       type: 'string';
     };
-    irrigationMethod: {
-      displayName: 'IrrigationMethod';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    lastHarvestDate: {
-      displayName: 'LastHarvestDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    plotId: {
-      displayName: 'PlotId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    plotName: {
-      displayName: 'PlotName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    robotId: {
-      displayName: 'RobotId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    soilType: {
-      displayName: 'SoilType';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +104,16 @@ export namespace registerGardenPlot {
   };
 
   /**
-   * Register a new field plot with soil classification, area measurement and irrigation method for the grower's operating record.
+   * Deterministically register a ISCO-6112 concept node from the official codebook.
    */
   export interface Params {
-    readonly areaSquareMeters: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,15 @@ export namespace registerGardenPlot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly irrigationMethod?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lastHarvestDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly plotId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly plotName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly robotId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly soilType: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace registerGardenPlot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new field plot with soil classification, area measurement and irrigation method for the grower's operating record.
+     * Deterministically register a ISCO-6112 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerGardenPlot.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerGardenPlot.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Register a new field plot with soil classification, area measurement and irrigation method for the grower's operating record.
+ * Deterministically register a ISCO-6112 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} areaSquareMeters
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [irrigationMethod]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHarvestDate]
- * @param {ActionParam.PrimitiveType<"string">} plotId
- * @param {ActionParam.PrimitiveType<"string">} plotName
- * @param {ActionParam.PrimitiveType<"string">} [robotId]
- * @param {ActionParam.PrimitiveType<"string">} soilType
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerGardenPlot extends ActionDefinition<registerGardenPlot.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerGardenPlot';
-    description: "Register a new field plot with soil classification, area measurement and irrigation method for the grower's operating record.";
-    displayName: 'Register Garden Plot';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-6112 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      MarketGardenPlot: {
+      Isco6112ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerGardenPlot.ParamsDefinition;
-    rid: 'ri.action.register-garden-plot';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-garden-plot';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: registerGardenPlot.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'registerGardenPlot';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'register-garden-plot';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerGardenPlot: registerGardenPlot = {
-  apiName: 'registerGardenPlot',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'register-garden-plot',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

@@ -8,13 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordHarvestEvent {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buyerName: {
-      displayName: 'BuyerName';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +34,6 @@ export namespace recordHarvestEvent {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    cycleId: {
-      displayName: 'CycleId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,35 +53,35 @@ export namespace recordHarvestEvent {
       nullable: false;
       type: 'string';
     };
-    harvestDate: {
-      displayName: 'HarvestDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    harvestId: {
-      displayName: 'HarvestId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    qualityGrade: {
-      displayName: 'QualityGrade';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    salePricePerKilo: {
-      displayName: 'SalePricePerKilo';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    totalWeightKilograms: {
-      displayName: 'TotalWeightKilograms';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +98,16 @@ export namespace recordHarvestEvent {
   };
 
   /**
-   * Log a harvest event with weight, quality grade, buyer details and sale price against a crop cycle.
+   * Confirm ISCO-6112 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly buyerName?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly cycleId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +115,15 @@ export namespace recordHarvestEvent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly harvestDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly harvestId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly qualityGrade: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly salePricePerKilo?: ActionParam.PrimitiveType<'double'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalWeightKilograms: ActionParam.PrimitiveType<'double'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace recordHarvestEvent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a harvest event with weight, quality grade, buyer details and sale price against a crop cycle.
+     * Confirm ISCO-6112 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordHarvestEvent.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordHarvestEvent.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Log a harvest event with weight, quality grade, buyer details and sale price against a crop cycle.
+ * Confirm ISCO-6112 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [buyerName]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [cycleId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} harvestDate
- * @param {ActionParam.PrimitiveType<"string">} harvestId
- * @param {ActionParam.PrimitiveType<"string">} qualityGrade
- * @param {ActionParam.PrimitiveType<"double">} [salePricePerKilo]
- * @param {ActionParam.PrimitiveType<"double">} totalWeightKilograms
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordHarvestEvent extends ActionDefinition<recordHarvestEvent.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordHarvestEvent';
-    description: 'Log a harvest event with weight, quality grade, buyer details and sale price against a crop cycle.';
-    displayName: 'Record Harvest Event';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-6112 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      HarvestRecord: {
+      Isco6112SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordHarvestEvent.ParamsDefinition;
-    rid: 'ri.action.record-harvest-event';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-harvest-event';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: recordHarvestEvent.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'recordHarvestEvent';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'record-harvest-event';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordHarvestEvent: recordHarvestEvent = {
-  apiName: 'recordHarvestEvent',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'record-harvest-event',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

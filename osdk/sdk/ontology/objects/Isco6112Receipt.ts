@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CropCycle } from './CropCycle.js';
-import type { FieldRobot } from './FieldRobot.js';
+import type { Isco6112SchemeEntry } from './Isco6112SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MarketGardenPlot {
+export namespace Isco6112Receipt {
   export type PropertyKeys =
-    | 'areaSquareMeters'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'irrigationMethod'
-    | 'lastHarvestDate'
-    | 'plotId'
-    | 'plotName'
-    | 'robotId'
-    | 'soilType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly cropCycles: CropCycle.ObjectSet;
-    readonly operatingRobot: $SingleLinkAccessor<FieldRobot>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6112SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaSquareMeters'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaSquareMeters: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +70,39 @@ export namespace MarketGardenPlot {
     /**
      *   property status: active
      *
-     *   display name: 'IrrigationMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly irrigationMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHarvestDate'
+     *   display name: 'ReceiptId'
      */
-    readonly lastHarvestDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PlotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly plotId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlotName'
+     *   display name: 'RootCid'
      */
-    readonly plotName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoilType'
+     *   display name: 'StorageBackend'
      */
-    readonly soilType: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace MarketGardenPlot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MarketGardenPlot, MarketGardenPlot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6112Receipt, Isco6112Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketGardenPlot.Props = keyof MarketGardenPlot.Props,
-  > = $Osdk.Instance<MarketGardenPlot, OPTIONS, K>;
+    K extends keyof Isco6112Receipt.Props = keyof Isco6112Receipt.Props,
+  > = $Osdk.Instance<Isco6112Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketGardenPlot.Props = keyof MarketGardenPlot.Props,
+    K extends keyof Isco6112Receipt.Props = keyof Isco6112Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MarketGardenPlot extends $ObjectTypeDefinition {
+export interface Isco6112Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MarketGardenPlot';
-  primaryKeyApiName: 'plotId';
+  apiName: 'Isco6112Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MarketGardenPlot.ObjectSet;
-    props: MarketGardenPlot.Props;
-    linksType: MarketGardenPlot.Links;
-    strictProps: MarketGardenPlot.StrictProps;
-    requiredProps: 'plotId';
-    apiName: 'MarketGardenPlot';
-    description: 'A physical field plot managed by an independent market gardener, tracked with soil, crop and yield records.';
-    displayName: 'Market Garden Plot';
+    objectSet: Isco6112Receipt.ObjectSet;
+    props: Isco6112Receipt.Props;
+    linksType: Isco6112Receipt.Links;
+    strictProps: Isco6112Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6112Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6112.';
+    displayName: 'ISCO-6112 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface MarketGardenPlot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cropCycles: $ObjectMetadata.Link<CropCycle, true>;
-      operatingRobot: $ObjectMetadata.Link<FieldRobot, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco6112SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'plotId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaSquareMeters'
+       *   display name: 'CanonicalTargetId'
        */
-      areaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +205,39 @@ export interface MarketGardenPlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IrrigationMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      irrigationMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHarvestDate'
+       *   display name: 'ReceiptId'
        */
-      lastHarvestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      plotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlotName'
+       *   display name: 'RootCid'
        */
-      plotName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'SchemeEntryId'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoilType'
+       *   display name: 'StorageBackend'
        */
-      soilType: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface MarketGardenPlot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MarketGardenPlot';
+    rid: 'ri.Isco6112Receipt';
     status: 'ACTIVE';
-    titleProperty: 'plotId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MarketGardenPlot = {
+export const Isco6112Receipt = {
   type: 'object',
-  apiName: 'MarketGardenPlot',
+  apiName: 'Isco6112Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'plotId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MarketGardenPlot',
+    rid: 'ri.Isco6112Receipt',
   },
-} satisfies MarketGardenPlot & { internalDoNotUseMetadata: { rid: string } } as MarketGardenPlot;
+} satisfies Isco6112Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6112Receipt;

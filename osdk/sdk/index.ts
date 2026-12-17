@@ -1,23 +1,16 @@
-export {
-  approveGovernorGate,
-  dispatchRobotTask,
-  flagTelemetryAnomaly,
-  initiateCropCycle,
-  recordHarvestEvent,
-  registerGardenPlot,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CropCycle,
-  FieldRobot,
-  HarvestRecord,
-  MarketGardenGovernor,
-  MarketGardenPlot,
-  TelemetryEvent,
+  RepositoryAnchor,
+  Isco6112ConceptNode,
+  Isco6112CrosswalkEdge,
+  Isco6112Receipt,
+  Isco6112SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
