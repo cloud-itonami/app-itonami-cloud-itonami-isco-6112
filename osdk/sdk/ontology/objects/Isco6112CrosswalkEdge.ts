@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketGardenPlot } from './MarketGardenPlot.js';
-import type { MarketGardenGovernor } from './MarketGardenGovernor.js';
-import type { TelemetryEvent } from './TelemetryEvent.js';
+import type { Isco6112ConceptNode } from './Isco6112ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldRobot {
+export namespace Isco6112CrosswalkEdge {
   export type PropertyKeys =
-    | 'batteryLevelPercent'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'lastMaintenanceDate'
-    | 'operationalStatus'
-    | 'robotId'
-    | 'robotModel'
-    | 'telemetryUplinkActive'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedPlots: MarketGardenPlot.ObjectSet;
-    readonly governingAuthority: $SingleLinkAccessor<MarketGardenGovernor>;
-    readonly telemetryEvents: TelemetryEvent.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6112ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryLevelPercent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batteryLevelPercent: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,39 +82,33 @@ export namespace FieldRobot {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly robotId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotModel'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly robotModel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TelemetryUplinkActive'
-     */
-    readonly telemetryUplinkActive: $PropType['boolean'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace FieldRobot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldRobot, FieldRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6112CrosswalkEdge, Isco6112CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldRobot.Props = keyof FieldRobot.Props,
-  > = $Osdk.Instance<FieldRobot, OPTIONS, K>;
+    K extends keyof Isco6112CrosswalkEdge.Props = keyof Isco6112CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6112CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldRobot.Props = keyof FieldRobot.Props,
+    K extends keyof Isco6112CrosswalkEdge.Props = keyof Isco6112CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldRobot extends $ObjectTypeDefinition {
+export interface Isco6112CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldRobot';
-  primaryKeyApiName: 'robotId';
+  apiName: 'Isco6112CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldRobot.ObjectSet;
-    props: FieldRobot.Props;
-    linksType: FieldRobot.Links;
-    strictProps: FieldRobot.StrictProps;
-    requiredProps: 'robotId';
-    apiName: 'FieldRobot';
-    description: 'An autonomous field robot that performs sowing, weeding, irrigation-check and harvest-support tasks under governor gating.';
-    displayName: 'Field Robot';
+    objectSet: Isco6112CrosswalkEdge.ObjectSet;
+    props: Isco6112CrosswalkEdge.Props;
+    linksType: Isco6112CrosswalkEdge.Links;
+    strictProps: Isco6112CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6112CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6112 concepts to external registries.';
+    displayName: 'ISCO-6112 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,42 @@ export interface FieldRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedPlots: $ObjectMetadata.Link<MarketGardenPlot, true>;
-      governingAuthority: $ObjectMetadata.Link<MarketGardenGovernor, false>;
-      telemetryEvents: $ObjectMetadata.Link<TelemetryEvent, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco6112ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'robotId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryLevelPercent'
+       *   display name: 'CanonicalTargetId'
        */
-      batteryLevelPercent: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,39 +217,33 @@ export interface FieldRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'TargetConceptCode'
        */
-      robotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotModel'
+       *   display name: 'TargetSchemeCode'
        */
-      robotModel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TelemetryUplinkActive'
-       */
-      telemetryUplinkActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface FieldRobot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldRobot';
+    rid: 'ri.Isco6112CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'robotId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldRobot = {
+export const Isco6112CrosswalkEdge = {
   type: 'object',
-  apiName: 'FieldRobot',
+  apiName: 'Isco6112CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'robotId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldRobot',
+    rid: 'ri.Isco6112CrosswalkEdge',
   },
-} satisfies FieldRobot & { internalDoNotUseMetadata: { rid: string } } as FieldRobot;
+} satisfies Isco6112CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6112CrosswalkEdge;
